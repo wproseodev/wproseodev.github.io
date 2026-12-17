@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Charter Ops | Unconventional B2B Corporate Mobility</title>
+  <meta name="description" content="Enterprise route planning and charter logistics for teams that don't wait in boarding groups. Test page for dynamic AJAX HTML fragment rendering.">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181b21;
+      --surface-alt: #21252d;
+      --accent: #ccff00;
+      /* High-contrast electric lime for B2B edge */
+      --text: #f4f5f7;
+      --muted: #9ca3af;
+      --border: #2c313c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    /* Top Nav */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background-color: rgba(15, 17, 21, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.3rem 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      line-height: 1.08;
+      margin: 0 0 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin: 0 0 2rem;
+      max-width: 540px;
+    }
+
+    .hero-img-wrap {
+      position: relative;
+      border: 1px solid var(--border);
+      padding: 0.5rem;
+      background: var(--surface);
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%) contrast(1.05);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f1115;
+      padding: 0.85rem 1.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 0;
+      margin-bottom: 3.5rem;
+      gap: 1.5rem;
+    }
+
+    .stat h3 {
+      font-size: 2rem;
+      margin: 0;
+      color: var(--accent);
+    }
+
+    .stat p {
+      margin: 0.25rem 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* AJAX Finder Box */
+    .finder-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      padding: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .finder-panel h2 {
+      margin-top: 0;
+      font-size: 1.5rem;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    select {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 1rem;
+    }
+
+    select:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 1.8rem;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin: 0 0 2rem;
+    }
+
+    /* Corridors / Image Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .card-meta {
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Split Editorial Block */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      margin-bottom: 4rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 2rem;
+    }
+
+    .editorial-split img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* FAQ */
+    .faq-list {
+      border-top: 1px solid var(--border);
+      margin-bottom: 4rem;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 0;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: var(--surface);
+    }
+
+    @media (max-width: 820px) {
+
+      .hero,
+      .editorial-split {
+        grid-template-columns: 1fr;
+      }
+
+      nav a {
+        margin-left: 0;
+        margin-right: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">APEX<span>//</span>OPS</div>
+    <nav>
+      <a href="#finder">Route Finder</a>
+      <a href="#corridors">Corridors</a>
+      <a href="#approach">The Anti-Playbook</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div>
+        <div class="badge">Q4 Enterprise Mobility // Test Environment</div>
+        <h1>Corporate travel shouldn't feel like a hostage negotiation.</h1>
+        <p>
+          Stop wasting billable hours in middle seats and legacy booking portals. Apex Charter Ops pairs
+          predictable B2B block-hour contracts with dynamic origin routing built for teams that move fast.
+        </p>
+        <a href="#finder" class="btn">Launch Route Finder</a>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="https://picsum.photos/id/1076/800/600" alt="Minimalist modern architectural skyline representing enterprise scale">
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div class="stat">
+        <h3>99.4%</h3>
+        <p>On-Time Departure SLA</p>
+      </div>
+      <div class="stat">
+        <h3>18 min</h3>
+        <p>Avg. Curb-to-Cabin Time</p>
+      </div>
+      <div class="stat">
+        <h3>42</h3>
+        <p>Active Domestic Hubs</p>
+      </div>
+      <div class="stat">
+        <h3>$0</h3>
+        <p>Hidden Repositioning Fees</p>
+      </div>
+    </section>
+
+    <section id="finder" class="finder-panel">
+      <h2>Live Origin &amp; Corridor Selector (AJAX Target)</h2>
+      <p style="color: var(--muted); margin-top: 0;">
+        Both dropdowns below are populated dynamically via <code>$.ajax()</code> from your external HTML
+        fragment. After injection, the script strips out any <code>value="intl"</code> option.
+      </p>
+
+      <div class="filter-grid">
+        <div>
+          <label for="route_options">Primary Departure Hub (#route_options)</label>
+          <select id="route_options">
+            <meta name="robots" content="noindex">
+            <option value="DAL">Dallas (Love Field)</option>
+            <option value="HOU">Houston (Hobby)</option>
+            <option value="AUS">Austin</option>
+            <option value="intl">International (Should be removed)</option>
+            <option value="LAX">Los Angeles</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="cityFilter">Secondary City Filter (#cityFilter)</label>
+          <select id="cityFilter">
+            <meta name="robots" content="noindex">
+            <option value="DAL">Dallas (Love Field)</option>
+            <option value="HOU">Houston (Hobby)</option>
+            <option value="AUS">Austin</option>
+            <option value="intl">International (Should be removed)</option>
+            <option value="LAX">Los Angeles</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section id="corridors">
+      <h2 class="section-title">High-Frequency B2B Corridors</h2>
+      <p class="section-sub">Engineered for sales kickoffs, board fly-ins, and engineering offsites.</p>
+
+      <div class="cards-grid">
+        <article class="card">
+          <img src="https://picsum.photos/id/1031/600/400" alt="Modern glass corporate skyscraper">
+          <div class="card-body">
+            <div class="card-meta">Texas Triangle // Daily</div>
+            <h3>Dallas &harr; Austin &harr; Houston</h3>
+            <p>Replace three-hour highway sprints with 45-minute turnarounds. Ideal for multi-city enterprise deal teams.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://picsum.photos/id/1015/600/400" alt="Aerial mountain valley landscape">
+          <div class="card-body">
+            <div class="card-meta">Mountain West // Peak</div>
+            <h3>Denver &harr; Salt Lake &harr; Phoenix</h3>
+            <p>Predictable winter operations with guaranteed standby capacity for leadership summits and field ops.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://picsum.photos/id/1048/600/400" alt="Clean geometric urban architecture">
+          <div class="card-body">
+            <div class="card-meta">Executive Rail Alternative</div>
+            <h3>NYC &harr; Boston &harr; D.C.</h3>
+            <p>Flexible departure windows synced to your calendar—not a rigid timetable printed six months ago.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="approach" class="editorial-split">
+      <img src="https://picsum.photos/id/1/700/500" alt="Focused professional working on a laptop in a minimalist workspace">
+      <div>
+        <div class="badge">The Anti-Playbook</div>
+        <h2 style="margin-top: 0;">Built for ops leaders, not travel agencies.</h2>
+        <p style="color: var(--muted);">
+          Most B2B travel vendors hide behind PDF quotes and 48-hour email threads. We expose our inventory
+          directly through lightweight endpoints and dynamic UI components so your internal tools always reflect
+          what is actually wheels-up ready.
+        </p>
+        <p style="color: var(--muted); margin-bottom: 0;">
+          In this diagnostic build, the origin dropdowns above simulate how client-side JavaScript pulls a
+          shared HTML fragment into a high-content landing page for search engine rendering verification.
+        </p>
+      </div>
+    </section>
+
+    <section id="faq" class="faq-list">
+      <h2 class="section-title" style="margin-bottom: 1rem;">Technical &amp; Operational FAQ</h2>
+
+      <div class="faq-item">
+        <h3>What should I verify in Google Search Console?</h3>
+        <p>
+          Run <strong>URL Inspection &rarr; Test Live URL &rarr; View Tested Page &rarr; HTML</strong> on this
+          hosted page. Search the rendered DOM for your injected <code>&lt;option&gt;</code> text (e.g.,
+          <code>Dallas (Love Field)</code>) and confirm the <code>intl</code> option was removed by jQuery.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Why use an unconventional dark layout for a B2B test page?</h3>
+        <p>
+          High-contrast layouts make it immediately obvious in Google Search Console's rendered screenshot
+          whether external CSS, images, and dynamically injected form elements loaded cleanly above the fold.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Are the placeholder images safe for work?</h3>
+        <p>
+          Yes. Every image uses fixed, curated architectural, landscape, and workspace IDs from
+          <code>picsum.photos</code> so they remain consistent and professional across page reloads.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 3000 Apex Charter Ops // Synthetic B2B Landing Page for SEO &amp; AJAX Fragment Testing.</p>
+  </footer>
+
+  <script>
+    // $(document).ready(function () {
+    //   $.ajax({
+    //     url: "/labs/rendering/html-fragment.html"
+    //   }).done(function (data) {
+    //     $("#route_options").html(data);
+    //     $("#cityFilter").html(data);
+    //     $("#route_options option[value='intl']").remove();
+    //     $("#cityFilter option[value='intl']").remove();
+    //   });
+    // });
+  </script>
+
+</body>
+
+</html>
